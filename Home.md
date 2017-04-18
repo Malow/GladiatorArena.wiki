@@ -1,4 +1,33 @@
 ```
+Https:
+-> Create account(email, password)
+-> Create player(username)
+-> Queue matchmaking
+(-> Dequeue matchmaking)
+-> GetMyInfo 
+  <- currentMatchId
+
+Lobby:
+Game.create()
+-> JoinGame(currentMatchId)
+<- PlayerConnected(username)
+(-> LeaveGame)
+-> Ready
+<- StartedGame (when all players are connected and ready)
+Game.run()
+
+Game:
+-> LeaveGame (or PlayerDisconnected) return to lobby
+  <- ReturnedToLobby
+-> Action?
+  <-ALL Action?
+<- GameStateUpdate (on new round)
+<- GameFinished(winner)
+```
+
+# OLD
+
+```
 AccountServer - Login, Register, Forgot PW, Reset PW
 
 GladiatorServer
