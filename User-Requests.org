@@ -1,0 +1,53 @@
+** CreateUser - <base-url>/createuser
+Creates a user with specified username for an account. This should be done once for every account.
+
+Request-parameters
+ + string email
+ + string authToken
+ + string username
+={"email":"test@test.com","password":"test","username":"test"}=
+
+Response-parameters
+ + bool result
+={"result":true}=
+
+** GetMyInfo- <base-url>/getmyinfo
+Retrieves information about the calling user.
+
+Request-parameters
+ + string email
+ + string authToken
+={"email":"test@test.com","password":"test"}=
+
+Response-parameters
+ + bool result
+ + string username
+ + int rating (optional)
+ + int currentGameId (optional)
+ + bool isSearchingForGame
+={"result":true,"username":"test","rating":1000,"currentGameId":55,"isSearchingForGame":false}=
+
+** QueueMatchmaking- <base-url>/queuematchmaking
+Queues the user for matchmaking.
+
+Request-parameters
+ + string email
+ + string authToken
+={"email":"test@test.com","password":"test"}=
+
+Response-parameters
+ + bool result
+={"result":true}=
+
+** UnqueueMatchmaking- <base-url>/unqueuematchmaking
+Unqueues the user for matchmaking.
+
+Request-parameters
+ + string email
+ + string authToken
+={"email":"test@test.com","password":"test"}=
+
+Response-parameters
+ + bool result
+={"result":true}=
+
