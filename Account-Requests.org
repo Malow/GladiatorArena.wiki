@@ -37,7 +37,7 @@ Response-parameters
 ={"result":true}=
 
 ** ResetPassword - <base-url>/account/resetpw
-Uses a password reset token obtained via email after sending a SendPasswordResetToken-request to reset an accounts password.
+Uses a password reset token obtained via email after sending a SendPasswordResetToken-request to reset an accounts password, and logs a user in and returns an authToken.
 
 Request-parameters
  + string email
