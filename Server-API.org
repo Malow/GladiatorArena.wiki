@@ -1,0 +1,23 @@
+A staging server is available at malow.duckdns.org using LetsEncrypt HTTPS-certificates.
+
+There are 2 API's available for the GladiatorArena server:
+
+** JSON over HTTPS, port 7000
+This API is used to handle all out-of-game communication. The server will accept different requests at different sub-paths. This API handles account-related requests, as well as displaying information about players, their ratings, ongoing matches, and letting players queue and unqueue from matchmaking. All requests are made using POST, containing the JSON-message in the body. The server will return 200 unless the actual request was malformed or if the authentication for the user failed, in those cases it will return 400. If an error occurred an ErrorResponse will be sent as a response, with a JSON looking like:
+
+={"result":false,"error":"Failed to do something because reason"}=
+
+*** [[https://github.com/Malow/GladiatorArena/wiki/Account-Requests][Account Requests]]
+ * Login
+ * Register
+ * SendPasswordResetToken
+ * ResetPassword
+
+*** [[https://github.com/Malow/GladiatorArena/wiki/User-Requests][User Requests]]
+ * CreateUser
+ * GetMyInfo
+ * QueueMatchmaking
+ * UnqueueMatchmaking
+
+** JSON over TCP, port 7001
+This API is used for games. When a User has queued for matchmaking and found a game GetMyInfo-response will contain a gameId which will be used when joining a game using this API.
