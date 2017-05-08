@@ -1,0 +1,51 @@
+** Login - <base-url>/account/login
+Logs a user in and returns an authToken that can be used to make further authorized requests.
+
+Request-parameters
+ + string email
+ + string password
+={"email":"test@test.com","password":"test"}=
+
+Response-parameters
+ + bool result
+ + string authToken
+={"result":true,"authToken":"IUUIG709g709h8ui"}=
+
+** Register - <base-url>/account/register
+Registers and logs a user in and returns an authToken that can be used to make further authorized requests.
+
+Request-parameters
+ + string email
+ + string username
+ + string password
+={"email":"test@test.com","username":"test","password":"test"}=
+
+Response-parameters
+ + bool result
+ + string authToken
+={"result":true,"authToken":"IUUIG709g709h8ui"}=
+
+** SendPasswordResetToken - <base-url>/account/sendpwresettoken
+Sends a password reset token to the specified email to later be used in a ResetPassword request to reset an accounts password.
+
+Request-parameters
+ + string email
+={"email":"test@test.com"}=
+
+Response-parameters
+ + bool result
+={"result":true}=
+
+** ResetPassword - <base-url>/account/resetpw
+Uses a password reset token obtained via email after sending a SendPasswordResetToken-request to reset an accounts password.
+
+Request-parameters
+ + string email
+ + string password
+ + string pwResetToken
+={"email":"test@test.com","password":"test","pwResetToken":"GQEWIUUIG709g709h8ui"}=
+
+Response-parameters
+ + bool result
+ + string authToken
+={"result":true,"authToken":"IUUIG709g709h8ui"}=
