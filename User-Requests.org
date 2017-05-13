@@ -23,9 +23,9 @@ Response-parameters
  + bool result
  + string username
  + int rating (optional)
- + int currentGameId (optional)
+ + string currentGameToken (optional)
  + bool isSearchingForGame
-={"result":true,"username":"test","rating":1000,"currentGameId":55,"isSearchingForGame":false}=
+={"result":true,"username":"test","rating":1000,"currentGameToken":"5|qjebfiutbi","isSearchingForGame":false}=
 
 ** QueueMatchmaking- <base-url>/queuematchmaking
 Queues the user for matchmaking.
